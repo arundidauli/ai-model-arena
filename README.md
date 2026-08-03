@@ -1,4 +1,4 @@
-# Model Arena — Models Fighters
+# Model Arena — Model Fighters
 
 A Next.js 16 (App Router, TypeScript, Turbopack) rebuild of a "Model Arena" fight animation. Pick two AI models — each rendered as an anime fighter — and duel in a neon-glitch arena.
 
