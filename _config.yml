@@ -1,0 +1,10 @@
+exclude:
+  - docs/
+  - node_modules/
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - next.config.ts
+  - next-env.d.ts
+  - .next/
+  - .worktrees/
