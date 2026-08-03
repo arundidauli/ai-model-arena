@@ -2,7 +2,7 @@
 
 A Next.js 16 (App Router, TypeScript, Turbopack) rebuild of a "Model Arena" fight animation. Pick two AI models — each rendered as an anime fighter — and duel in a neon-glitch arena.
 
-## Features
+## Features [Live Demo](https://arundidauli.github.io/ai-model-arena/)
 
 - **Cyberpunk-neon theme** — cyan/magenta palette, CRT scanlines, glitch title, angular holo panels, neon HUD.
 - **6 anime fighters** — each AI model is a distinct anime archetype (`hero`, `samurai`, `archer`, `mage`, `brawler`, `kunoichi`) with its own color ramp and fake stats (PWR/ARM/SPD).
