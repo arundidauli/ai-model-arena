@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **STATUS (2026-08-03): IMPLEMENTED.** Built and shipped. Superseded in part by the later anime-fighters rewrite: the `select` holo dropdown and deployment-pod picker cards were replaced by clickable roster cards, and `Robot.tsx` was replaced by `Character.tsx`. Battle is now turn-based (see `2026-07-31-anime-mech-impact.md` status note). Treat file/code references below as historical.
+
 **Goal:** Re-theme the Model Arena Next.js demo into a cyberpunk-neon robotic experience: new palette, glitch title, deployment-pod selectors, a GSAP "system boot" loading sequence, and neon battle HUD with distinct per-model mech silhouettes.
 
 **Architecture:** Pure presentational upgrade. `data/fighters.ts` gains `variant` + `stats` per model; `Robot.tsx` switches on variant; `LoadingScreen.tsx` is rewritten as a boot sequence; `SelectScreen.tsx` + `Arena.tsx` gain small markup hooks; `globals.css` carries the whole theme. Fight logic, timings, audio, screen flow, and the React/GSAP split are untouched.
@@ -28,7 +30,7 @@
 - Consumes: nothing.
 - Produces: `RobotVariant` type, `RobotStats` type, `Model.variant: RobotVariant`, `Model.stats: RobotStats`, `Fighter.variant: RobotVariant`, `Fighter.stats: RobotStats`, `fighterFrom(model)` returns the new fields.
 
-- [ ] **Step 1: Edit `data/fighters.ts` to the full content below**
+- [x] **Step 1: Edit `data/fighters.ts` to the full content below**
 
 ```ts
 export type ColorRamp = {
@@ -70,7 +72,7 @@ export function fighterFrom(model: Model): Fighter {
 }
 ```
 
-- [ ] **Step 2: Verify type check**
+- [x] **Step 2: Verify type check**
 
 Run: `npm run build`
 Expected: compiles and TypeScript passes. (`Fighter` now has two more required fields; nothing constructs `Fighter` directly except `fighterFrom`, so this passes.)
@@ -86,7 +88,7 @@ Expected: compiles and TypeScript passes. (`Fighter` now has two more required f
 - Consumes: `RobotVariant`, `ColorRamp` from `@/data/fighters`.
 - Produces: `<Robot c={ColorRamp} variant?: RobotVariant>` — renders same viewBox, keeps `.core` circle class, adds neon glow to core, switches head/shoulder shapes by variant. Default `variant` is `"visor"` so current call sites still compile.
 
-- [ ] **Step 1: Replace `components/Robot.tsx` with the content below**
+- [x] **Step 1: Replace `components/Robot.tsx` with the content below**
 
 ```tsx
 import type { ColorRamp, RobotVariant } from "@/data/fighters";
@@ -178,7 +180,7 @@ export default function Robot({ c, variant = "visor" }: { c: ColorRamp; variant?
 }
 ```
 
-- [ ] **Step 2: Verify type check**
+- [x] **Step 2: Verify type check**
 
 Run: `npm run build`
 Expected: compiles. Current `Robot` call sites (`Arena.tsx` reflections + fighters) omit `variant`, so default `"visor"` keeps them working.
@@ -194,7 +196,7 @@ Expected: compiles. Current `Robot` call sites (`Arena.tsx` reflections + fighte
 - Consumes: nothing.
 - Produces: all classes used by Tasks 4–6: `.glitch`, `.pod-scan`, `.stat-line`, `.boot-panel`, `.boot-line`, `.boot-ring`, `.boot-ring-fg`, `.boot-pct`, `.led`, `.hud-readouts`, `.screen-in` animation, `.btn-charge`. Keeps every existing selector working so the app still functions before Tasks 4–6 land.
 
-- [ ] **Step 1: Replace `app/globals.css` with the content below**
+- [x] **Step 1: Replace `app/globals.css` with the content below**
 
 ```css
 :root {
@@ -1028,7 +1030,7 @@ select:focus {
 }
 ```
 
-- [ ] **Step 2: Verify build + visual**
+- [x] **Step 2: Verify build + visual**
 
 Run: `npm run build`
 Expected: compiles. Then `npm run dev`, open http://localhost:3000 — app still works (select → loading bars → battle), now with neon palette, glitch-capable title hooks, pod scan, ring, boot classes present but inert until Tasks 4–6 render them.
@@ -1044,7 +1046,7 @@ Expected: compiles. Then `npm run dev`, open http://localhost:3000 — app still
 - Consumes: `MODELS`, `RAMPS` from `@/data/fighters`; CSS classes from Task 3 (`.glitch`, `.pod-scan`, `.stat-line`, `.btn-charge`).
 - Produces: unchanged `onEnter(aId, bId)` signature.
 
-- [ ] **Step 1: Replace `components/SelectScreen.tsx` with the content below**
+- [x] **Step 1: Replace `components/SelectScreen.tsx` with the content below**
 
 ```tsx
 "use client";
@@ -1130,7 +1132,7 @@ export default function SelectScreen({ onEnter }: { onEnter: (aId: string, bId: 
 }
 ```
 
-- [ ] **Step 2: Verify visually**
+- [x] **Step 2: Verify visually**
 
 Run: `npm run dev`, open http://localhost:3000. Expect glitch title (RGB-split flicker every ~3s), hover scan sweep on pods, stats row, spinning swatch ring, charge sweep on button hover. Selecting different fighters updates stats.
 
@@ -1145,7 +1147,7 @@ Run: `npm run dev`, open http://localhost:3000. Expect glitch title (RGB-split f
 - Consumes: `Fighter` from `@/data/fighters`, `playBeep` from `@/lib/audio`, CSS classes from Task 3 (`.boot-panel`, `.boot-title`, `.boot-line`, `.boot-ring-wrap`, `.boot-ring`, `.boot-ring-bg`, `.boot-ring-fg`, `.boot-pct`, `.countdown`).
 - Produces: unchanged `onDone()` callback invocation after boot + countdown finishes. `FightApp` does not change.
 
-- [ ] **Step 1: Replace `components/LoadingScreen.tsx` with the content below**
+- [x] **Step 1: Replace `components/LoadingScreen.tsx` with the content below**
 
 ```tsx
 "use client";
@@ -1279,7 +1281,7 @@ export default function LoadingScreen({ a, b, onDone }: { a: Fighter; b: Fighter
 }
 ```
 
-- [ ] **Step 2: Verify visually**
+- [x] **Step 2: Verify visually**
 
 Run: `npm run dev`, open http://localhost:3000, click ENTER ARENA. Expect terminal lines type out one by one, ring fills to 100%, then glitchy 3-2-1-FIGHT countdown, then battle. REMATCH re-runs the boot sequence.
 
@@ -1294,7 +1296,7 @@ Run: `npm run dev`, open http://localhost:3000, click ENTER ARENA. Expect termin
 - Consumes: `Fighter` now has `variant` and `stats`; `<Robot c={} variant={} />` from Task 2; CSS classes from Task 3 (`.hud-readouts`).
 - Produces: unchanged component props `{ a, b, onRematch, onNewFighters }`.
 
-- [ ] **Step 1: Pass variant to the four `<Robot>` renders**
+- [x] **Step 1: Pass variant to the four `<Robot>` renders**
 
 In `components/Arena.tsx`, update each `<Robot>` to pass `variant`. The two main fighters:
 
@@ -1318,7 +1320,7 @@ And the two reflections:
 </div>
 ```
 
-- [ ] **Step 2: Add HUD stat readouts under each fighter name**
+- [x] **Step 2: Add HUD stat readouts under each fighter name**
 
 After the left name div (line 179, `</div>` closing `.name`), insert:
 
@@ -1352,7 +1354,7 @@ After the right name div (the one with `{b.name}`), insert:
 </div>
 ```
 
-- [ ] **Step 3: Add damage flash + bar shake to the attack timeline**
+- [x] **Step 3: Add damage flash + bar shake to the attack timeline**
 
 In `attack()`, inside the `.call(...)` block that already does `playPunch` and particle spawns (line 77–80), append two more effects after the existing `spawnParticles` calls:
 
@@ -1369,7 +1371,7 @@ gsap.fromTo(
 );
 ```
 
-- [ ] **Step 4: Verify build + end-to-end fight**
+- [x] **Step 4: Verify build + end-to-end fight**
 
 Run: `npm run build`
 Expected: compiles, no type errors.

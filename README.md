@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Model Arena — Anime Fighters
+
+A Next.js 16 (App Router, TypeScript, Turbopack) rebuild of a "Model Arena" fight animation. Pick two AI models — each rendered as an anime fighter — and duel in a neon-glitch arena.
+
+## Features
+
+- **Cyberpunk-neon theme** — cyan/magenta palette, CRT scanlines, glitch title, angular holo panels, neon HUD.
+- **6 anime fighters** — each AI model is a distinct anime archetype (`hero`, `samurai`, `archer`, `mage`, `brawler`, `kunoichi`) with its own color ramp and fake stats (PWR/ARM/SPD).
+- **Character roster select screen** — click a fighter card (avatar, name, title, stats) to assign Player A / Player B. No dropdowns.
+- **GSAP boot loading screen** — dojo-flavored terminal lines type out, a progress ring fills, then a 3·2·1·FIGHT countdown.
+- **Turn-based combat** — you pick each move. On your turn choose **LIGHT** (8–14), **HEAVY** (16–26), or **SPECIAL** (22–37, 25% chance to miss) for the active fighter; GSAP drives windup, hits, knockback, particles, screen shake, and HP damage.
+- **Web Audio sound effects** — whoosh, punch, beep, and K.O. tones via the Web Audio API.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000), pick two fighters from the roster, and click **ENTER ARENA**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build + TypeScript check
+npm start       # serve the production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+app/                    Next.js app (page, layout, globals.css theme)
+components/
+  FightApp.tsx          screen state: select → loading → battle
+  SelectScreen.tsx      character roster picker + glitch title
+  LoadingScreen.tsx     GSAP system boot sequence
+  Arena.tsx             the battle arena + turn-based attack timelines
+  Character.tsx         fighter SVG (6 anime variants)
+  Effects.tsx           particles / clash / ghost / embers helpers
+data/fighters.ts        MODELS + RAMPS (colors, variant, stats)
+lib/
+  battle.ts             dimColor
+  audio.ts              Web Audio sounds (tone helper)
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- All animation is GSAP (npm package, not CDN) driving DOM refs, not React state. Only turn, winner, and HP flow through React.
+- The battle is turn-based: `playerAttack()` in `Arena.tsx` rolls damage for the chosen move, animates it, then hands the turn to the other fighter until one HP bar hits 0.
+- `Character.tsx` MUST keep a `<circle className="core">` — `Arena.tsx` queries `.core` via `querySelector` for the HP-dim and pulse tweens.
+- Web Audio requires a user gesture — sound starts after clicking **ENTER ARENA**.

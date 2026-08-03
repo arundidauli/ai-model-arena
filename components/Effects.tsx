@@ -63,6 +63,36 @@ export function spawnGhost(el: HTMLElement) {
   gsap.to(ghost, { opacity: 0, duration: 0.25, ease: "power1.out", onComplete: () => ghost.remove() });
 }
 
+export function spawnSpeedLines(container: HTMLElement, dir: 1 | -1) {
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement("div");
+    s.className = "speed-line";
+    s.style.left = (dir === 1 ? 8 : 78) + Math.random() * 14 + "%";
+    s.style.top = 30 + Math.random() * 30 + "%";
+    container.appendChild(s);
+    gsap.fromTo(
+      s,
+      { opacity: 0.8, x: 40 * dir },
+      { opacity: 0, x: -70 * dir, duration: 0.25, ease: "power1.out", onComplete: () => s.remove() }
+    );
+  }
+}
+
+export function spawnLandingDust(container: HTMLElement, xPct: number) {
+  for (let i = 0; i < 8; i++) {
+    const p = document.createElement("div");
+    p.className = "landing-dust";
+    p.style.left = xPct + "%";
+    p.style.top = 72 + Math.random() * 10 + "%";
+    container.appendChild(p);
+    gsap.fromTo(
+      p,
+      { opacity: 0.6, scale: 0.3, x: 0 },
+      { opacity: 0, scale: 1.6, x: (Math.random() - 0.5) * 40, duration: 0.5, ease: "power2.out", onComplete: () => p.remove() }
+    );
+  }
+}
+
 export function hitStop(d: number) {
   return gsap.timeline().to({}, { duration: d });
 }

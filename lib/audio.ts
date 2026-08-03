@@ -8,31 +8,35 @@ function ctx(): AudioContext {
   return audioCtx;
 }
 
-export function playBeep(freq: number) {
+type ToneOptions = {
+  type: OscillatorType;
+  freqFrom: number;
+  freqTo?: number;
+  duration: number;
+  gain?: number;
+};
+
+function tone({ type, freqFrom, freqTo, duration, gain = 0.3 }: ToneOptions) {
   const c = ctx();
   const osc = c.createOscillator();
-  const gain = c.createGain();
-  osc.type = "sine";
-  osc.frequency.value = freq;
-  gain.gain.setValueAtTime(0.2, c.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.18);
-  osc.connect(gain).connect(c.destination);
-  osc.start();
-  osc.stop(c.currentTime + 0.2);
+  const vol = c.createGain();
+  const t0 = c.currentTime;
+  osc.type = type;
+  osc.frequency.setValueAtTime(freqFrom, t0);
+  if (freqTo) osc.frequency.exponentialRampToValueAtTime(freqTo, t0 + duration);
+  vol.gain.setValueAtTime(gain, t0);
+  vol.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+  osc.connect(vol).connect(c.destination);
+  osc.start(t0);
+  osc.stop(t0 + duration + 0.02);
+}
+
+export function playBeep(freq: number) {
+  tone({ type: "sine", freqFrom: freq, duration: 0.2, gain: 0.2 });
 }
 
 export function playPunch(power: number) {
-  const c = ctx();
-  const osc = c.createOscillator();
-  const gain = c.createGain();
-  osc.type = "square";
-  osc.frequency.setValueAtTime(140 + power * 1.2, c.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(40, c.currentTime + 0.12);
-  gain.gain.setValueAtTime(0.35, c.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.15);
-  osc.connect(gain).connect(c.destination);
-  osc.start();
-  osc.stop(c.currentTime + 0.16);
+  tone({ type: "square", freqFrom: 140 + power * 1.2, freqTo: 40, duration: 0.16, gain: 0.35 });
 }
 
 export function playWhoosh() {
@@ -56,15 +60,5 @@ export function playWhoosh() {
 }
 
 export function playKO() {
-  const c = ctx();
-  const osc = c.createOscillator();
-  const gain = c.createGain();
-  osc.type = "sawtooth";
-  osc.frequency.setValueAtTime(220, c.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(60, c.currentTime + 0.6);
-  gain.gain.setValueAtTime(0.3, c.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.7);
-  osc.connect(gain).connect(c.destination);
-  osc.start();
-  osc.stop(c.currentTime + 0.7);
+  tone({ type: "sawtooth", freqFrom: 220, freqTo: 60, duration: 0.7, gain: 0.3 });
 }

@@ -1,7 +1,3 @@
-export function randomDamage(): number {
-  return 10 + Math.round(Math.random() * 18);
-}
-
 export function dimColor(brightHex: string, hpPct: number): string {
   const c = parseInt(brightHex.replace("#", ""), 16);
   const r = (c >> 16) & 255;

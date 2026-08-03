@@ -2,6 +2,8 @@
 
 Date: 2026-07-31
 
+> **STATUS (2026-08-03): IMPLEMENTED.** Later superseded in part by the anime-fighters rewrite (roster cards instead of the holo dropdown, `Character.tsx` instead of `Robot.tsx`, turn-based battle).
+
 ## Goal
 
 Re-theme the existing Next.js "Model Arena" fight demo into a cyberpunk-neon sci-fi experience: robotic, animated, and "amazing". No behavior changes to the fight itself — same fake battle, same timings, same audio, same React/GSAP split.
