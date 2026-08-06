@@ -6,6 +6,7 @@ import Character from "@/components/Character";
 import { Embers, hitStop, spawnClash, spawnGhost, spawnLandingDust, spawnParticles, spawnSpeedLines } from "@/components/Effects";
 import { dimColor } from "@/lib/battle";
 import { playKO, playPunch, playWhoosh } from "@/lib/audio";
+import ShareButtons from "@/components/ShareButtons";
 import type { Fighter } from "@/data/fighters";
 
 type Side = "left" | "right";
@@ -531,6 +532,11 @@ export default function Arena({ a, b, onRematch, onNewFighters }: { a: Fighter; 
                   NEW FIGHTERS
                 </button>
               </div>
+              {winner && (
+                <ShareButtons
+                  message={`${winner.name} just won the Model Arena! Can you beat ${winner.name === a.name ? b.name : a.name}?`}
+                />
+              )}
             </div>
           </div>
         </div>

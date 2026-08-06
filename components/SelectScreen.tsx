@@ -5,6 +5,7 @@ import { MODELS, RAMPS, type Model } from "@/data/fighters";
 import Character from "@/components/Character";
 import gsap from "gsap";
 import { playBeep } from "@/lib/audio";
+import ShareButtons from "@/components/ShareButtons";
 
 const SPEC_DATA: Record<string, { role: string; desc: string }> = {
   sonnet5: {
@@ -276,6 +277,8 @@ export default function SelectScreen({ onEnter }: { onEnter: (aId: string, bId: 
         <span className="btn-charge"></span>
         ENTER ARENA
       </button>
+
+      <ShareButtons message="AI fighters are clashing in the Model Arena — pick your side and battle to the K.O." />
     </div>
   );
 }

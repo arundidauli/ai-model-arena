@@ -21,8 +21,47 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Model Arena",
-  description: "Choose your fighters and watch them battle.",
+  metadataBase: new URL("https://arundidauli.github.io/ai-model-arena"),
+  title: {
+    default: "Model Arena",
+    template: "%s — Model Arena",
+  },
+  description:
+    "Model Arena — pick your AI fighter and watch LLMs clash in a neon cyberpunk showdown. Choose Sonnet 5, GPT-5.1, Gemini 3 Pro, Grok 5 and more, then battle to the K.O.",
+  keywords: [
+    "AI arena",
+    "LLM battle",
+    "Model Arena",
+    "AI fighters",
+    "cyberpunk",
+    "Sonnet 5",
+    "GPT-5.1",
+    "Gemini 3 Pro",
+    "Grok 5",
+    "Llama 4",
+  ],
+  authors: [{ name: "Arundidauli" }],
+  creator: "Arundidauli",
+  applicationName: "Model Arena",
+  robots: { index: true, follow: true },
+  alternates: {
+    canonical: "https://arundidauli.github.io/ai-model-arena/",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://arundidauli.github.io/ai-model-arena/",
+    siteName: "Model Arena",
+    title: "Model Arena — AI Fighters Battle in a Cyberpunk Arena",
+    description:
+      "Pick your AI fighter and watch LLMs clash in a neon cyberpunk showdown. Who takes the K.O.?",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Model Arena — AI Fighters Battle in a Cyberpunk Arena",
+    description:
+      "Pick your AI fighter and watch LLMs clash in a neon cyberpunk showdown. Who takes the K.O.?",
+  },
 };
 
 export default function RootLayout({
