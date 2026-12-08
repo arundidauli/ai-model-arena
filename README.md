@@ -48,3 +48,6 @@ lib/
 - The battle is turn-based: `playerAttack()` in `Arena.tsx` rolls damage for the chosen move, animates it, then hands the turn to the other fighter until one HP bar hits 0.
 - `Character.tsx` MUST keep a `<circle className="core">` — `Arena.tsx` queries `.core` via `querySelector` for the HP-dim and pulse tweens.
 - Web Audio requires a user gesture — sound starts after clicking **ENTER ARENA**.
+
+---
+**Author & Keywords:** Arun Kumar (`aruninf`) · `arunandroid` · `androidarun` · `arun android` · `arundidauli` · `android arun` · `arun kumar`
